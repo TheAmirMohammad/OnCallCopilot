@@ -1,0 +1,44 @@
+{
+  "seeds_per_scenario": 10,
+  "total_runs": 60,
+  "total_passed": 60,
+  "per_scenario": {
+    "slow_queries": {
+      "runs": 10,
+      "passed": 10,
+      "misses": [],
+      "median_wall_s": 0.0066
+    },
+    "pool_exhausted": {
+      "runs": 10,
+      "passed": 10,
+      "misses": [],
+      "median_wall_s": 0.0066
+    },
+    "worker_crash": {
+      "runs": 10,
+      "passed": 10,
+      "misses": [],
+      "median_wall_s": 0.0066
+    },
+    "disk_full": {
+      "runs": 10,
+      "passed": 10,
+      "misses": [],
+      "median_wall_s": 0.0063
+    },
+    "pool_exhausted_with_red_herring_deploy": {
+      "runs": 10,
+      "passed": 10,
+      "misses": [],
+      "median_wall_s": 0.0062
+    },
+    "false_alarm": {
+      "runs": 10,
+      "passed": 10,
+      "misses": [],
+      "median_wall_s": 0.0059
+    }
+  },
+  "pass_rate": 1.0
+}
