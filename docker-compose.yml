@@ -1,0 +1,42 @@
+services:
+  api:
+    build: .
+    ports: ["8000:8000"]
+    environment:
+      ONCALL_DATABASE_URL: postgresql+psycopg://oncall:oncall@postgres:5432/oncall
+      ONCALL_WEBHOOK_TOKEN: ${ONCALL_WEBHOOK_TOKEN:-change-me-webhook}
+      ONCALL_ADMIN_TOKEN: ${ONCALL_ADMIN_TOKEN:-change-me-admin}
+      ONCALL_CHAT_WEBHOOK_URL: ${ONCALL_CHAT_WEBHOOK_URL:-}
+    volumes: [reports:/data/reports]
+    depends_on:
+      postgres: {condition: service_healthy}
+
+  postgres:
+    image: postgres:16-alpine
+    environment: {POSTGRES_USER: oncall, POSTGRES_PASSWORD: oncall, POSTGRES_DB: oncall}
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U oncall"]
+      interval: 3s
+      retries: 20
+    volumes: [pgdata:/var/lib/postgresql/data]
+
+  prometheus:
+    image: prom/prometheus:v2.53.0
+    ports: ["9090:9090"]
+    volumes: [./monitoring/prometheus.yml:/etc/prometheus/prometheus.yml:ro]
+    depends_on: [api]
+
+  grafana:
+    image: grafana/grafana:11.0.0
+    ports: ["3000:3000"]
+    environment:
+      GF_AUTH_ANONYMOUS_ENABLED: "true"
+      GF_AUTH_ANONYMOUS_ORG_ROLE: Viewer
+    volumes:
+      - ./monitoring/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./monitoring/grafana/dashboards:/var/lib/grafana/dashboards:ro
+    depends_on: [prometheus]
+
+volumes:
+  pgdata:
+  reports:
